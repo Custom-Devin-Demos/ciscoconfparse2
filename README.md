@@ -12,7 +12,7 @@
 
 [ciscoconfparse2][17] is similar to an advanced grep and diff that
 handles **multi-vendor network configuration files** (such as those from
-Arista, Cisco, F5, Juniper, Palo Alto, etc); it is the next generation of
+Arista (including Arista-Enhanced-BGP attributes: arista-bgp-community, arista-peer-group-id, arista-route-tag), Cisco, F5, Juniper, Palo Alto, etc); it is the next generation of
 [ciscoconfparse][64], which was the primary development package
 from 2007 until 2023.
 
@@ -97,6 +97,43 @@ $
 ```
 
 There is a lot more possible; see the [tutorial](http://www.pennington.net/py/ciscoconfparse2/tutorial.html).
+
+## Arista Enhanced BGP Example
+
+[ciscoconfparse2][17] supports parsing Arista-Enhanced-BGP attributes for advanced BGP configurations:
+
+```python
+from ciscoconfparse2 import CiscoConfParse
+
+config = [
+    'router bgp 65001',
+    ' neighbor 10.1.1.1 remote-as 65002',
+    ' arista-bgp-community 65100:200',
+    ' arista-peer-group-id 42',
+    ' arista-route-tag EXPORT',
+]
+
+parse = CiscoConfParse(config, syntax="arista", factory=True)
+
+# Access Arista BGP attributes
+for obj in parse.find_objects(r"arista-"):
+    if hasattr(obj, 'arista_bgp_community') and obj.arista_bgp_community:
+        print(f"BGP Community: {obj.arista_bgp_community}")
+    if hasattr(obj, 'arista_peer_group_id') and obj.arista_peer_group_id != -1:
+        print(f"Peer Group ID: {obj.arista_peer_group_id}")
+    if hasattr(obj, 'arista_route_tag') and obj.arista_route_tag:
+        print(f"Route Tag: {obj.arista_route_tag}")
+```
+
+When you run that, you'll see:
+
+```none
+$ python arista_example.py
+BGP Community: 65100:200
+Peer Group ID: 42
+Route Tag: EXPORT
+$
+```
 
 ## CLI Tool
 

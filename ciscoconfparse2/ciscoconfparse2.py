@@ -78,6 +78,11 @@ from ciscoconfparse2.models_cisco import (
 )
 from ciscoconfparse2.models_iosxr import IOSXRCfgLine, IOSXRIntfLine
 from ciscoconfparse2.models_junos import JunosCfgLine, JunosIntfLine
+from ciscoconfparse2.models_arista import (
+    AristaBGPLine,
+    AristaRouterBGPLine,
+    AristaCfgLine,
+)
 from ciscoconfparse2.models_nxos import (
     NXOSAccessLine,
     NXOSCfgLine,
@@ -125,6 +130,11 @@ ALL_JUNOS_FACTORY_CLASSES = [
     JunosIntfLine,
     JunosCfgLine,  # JunosCfgLine MUST be last
 ]
+ALL_ARISTA_FACTORY_CLASSES = [
+    AristaBGPLine,
+    AristaRouterBGPLine,
+    AristaCfgLine,  # AristaCfgLine MUST be last
+]
 
 # Indexing into CFGLINE is normally faster than serial if-statements...
 CFGLINE = {
@@ -133,6 +143,7 @@ CFGLINE = {
     "iosxr": IOSXRCfgLine,
     "asa": ASACfgLine,
     "junos": JunosCfgLine,
+    "arista": AristaCfgLine,
 }
 
 ALL_VALID_SYNTAX = (
@@ -141,6 +152,7 @@ ALL_VALID_SYNTAX = (
     "iosxr",
     "asa",
     "junos",
+    "arista",
 )
 
 ALL_BRACE_SYNTAX = {
@@ -218,6 +230,8 @@ def get_syntax_comment_delimiters(syntax: Optional[str] = None) -> list[str]:
         comment_delimiters = ["!"]
     elif syntax == "junos":
         comment_delimiters = ["#"]
+    elif syntax == "arista":
+        comment_delimiters = ["!"]
     else:
         error = "Unexpected condition in get_syntax_comment_delimiters()"
         logger.critical(error)
@@ -2295,6 +2309,8 @@ class CiscoConfParse:
             indent_width = 2
         elif syntax == "junos":
             indent_width = 4
+        elif syntax == "arista":
+            indent_width = 3
         else:
             error = "Unexpected condition in get_auto_indent_from_syntax()"
             logger.critical(error)
@@ -4217,6 +4233,8 @@ def config_line_factory(
         factory_classes = ALL_ASA_FACTORY_CLASSES
     elif syntax == "junos":
         factory_classes = ALL_JUNOS_FACTORY_CLASSES
+    elif syntax == "arista":
+        factory_classes = ALL_ARISTA_FACTORY_CLASSES
     else:
         error = f"Cannot find a factory class list for syntax=`{syntax}`"
         logger.error(error)
