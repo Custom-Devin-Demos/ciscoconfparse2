@@ -85,6 +85,11 @@ from ciscoconfparse2.models_nxos import (
     NXOSIntfLine,
     NXOSvPCLine,
 )
+from ciscoconfparse2.models_arista import (
+    AristaCfgLine,
+    AristaBGPLine,
+    AristaIntfLine,
+)
 
 ALL_IOS_FACTORY_CLASSES = [
     IOSIntfLine,
@@ -125,6 +130,11 @@ ALL_JUNOS_FACTORY_CLASSES = [
     JunosIntfLine,
     JunosCfgLine,  # JunosCfgLine MUST be last
 ]
+ALL_ARISTA_FACTORY_CLASSES = [
+    AristaIntfLine,
+    AristaBGPLine,
+    AristaCfgLine,  # AristaCfgLine MUST be last
+]
 
 # Indexing into CFGLINE is normally faster than serial if-statements...
 CFGLINE = {
@@ -133,6 +143,7 @@ CFGLINE = {
     "iosxr": IOSXRCfgLine,
     "asa": ASACfgLine,
     "junos": JunosCfgLine,
+    "arista": AristaCfgLine,
 }
 
 ALL_VALID_SYNTAX = (
@@ -141,6 +152,7 @@ ALL_VALID_SYNTAX = (
     "iosxr",
     "asa",
     "junos",
+    "arista",
 )
 
 ALL_BRACE_SYNTAX = {
@@ -218,6 +230,8 @@ def get_syntax_comment_delimiters(syntax: Optional[str] = None) -> list[str]:
         comment_delimiters = ["!"]
     elif syntax == "junos":
         comment_delimiters = ["#"]
+    elif syntax == "arista":
+        comment_delimiters = ["!"]
     else:
         error = "Unexpected condition in get_syntax_comment_delimiters()"
         logger.critical(error)
@@ -4217,6 +4231,8 @@ def config_line_factory(
         factory_classes = ALL_ASA_FACTORY_CLASSES
     elif syntax == "junos":
         factory_classes = ALL_JUNOS_FACTORY_CLASSES
+    elif syntax == "arista":
+        factory_classes = ALL_ARISTA_FACTORY_CLASSES
     else:
         error = f"Cannot find a factory class list for syntax=`{syntax}`"
         logger.error(error)
