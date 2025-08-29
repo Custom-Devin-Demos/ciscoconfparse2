@@ -1,0 +1,28 @@
+!
+! Arista EOS Configuration Sample with BGP Attributes
+!
+hostname arista-bgp-test
+!
+interface Ethernet1
+ description Connection to peer
+ ip address 10.1.1.2/30
+!
+interface Loopback0
+ ip address 192.168.1.1/32
+!
+router bgp 65001
+ bgp router-id 192.168.1.1
+ neighbor 10.1.1.1 remote-as 65002
+ arista-bgp-community 65100:200
+ arista-peer-group-id 42
+ arista-route-tag EXPORT
+ !
+ neighbor 10.2.2.1 remote-as 65003
+ arista-bgp-community 65200:300
+ arista-peer-group-id 100
+ arista-route-tag IMPORT
+ !
+ neighbor 10.3.3.1 remote-as 65001
+ arista-route-tag LOCAL
+!
+end

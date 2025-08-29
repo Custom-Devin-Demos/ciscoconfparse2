@@ -16,4 +16,5 @@ Contents:
 
 example_simple
 example_complex
+example_arista_bgp
 ```

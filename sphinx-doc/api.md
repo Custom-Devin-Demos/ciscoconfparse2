@@ -17,6 +17,7 @@ api_ConfigList.md
 api_Ccp_Abc.md
 api_Models_Cisco.md
 api_Models_Nxos.md
+api_Models_Arista.md
 api_ccp_util.md
 api_CiscoPassword.md
 ```
